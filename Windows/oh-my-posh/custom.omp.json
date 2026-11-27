@@ -1,1 +1,98 @@
-{"$schema":"https://githubusercontent.com","version":4,"final_space":true,"blocks":[{"type":"prompt","alignment":"left","segments":[{"type":"os","style":"diamond","leading_diamond":"\ue0b6","trailing_diamond":"\ue0b0","foreground":"#1E1E2E","background":"#89B4FA","options":{"windows":"\ue62a"},"template":"{{ .Icon }} "},{"type":"session","style":"powerline","powerline_symbol":"\ue0b0","foreground":"#1E1E2E","background":"#F5C2E7","background_templates":["{{ if .Root }}#F38BA8{{ end }}"],"template":" \uf007 {{ .UserName }} "},{"type":"path","style":"diamond","leading_diamond":"","trailing_diamond":"\ue0b4","foreground":"#1E1E2E","background":"#A6E3A1","options":{"style":"folder"},"template":" \uf07c {{ .Path }}"},{"type":"executiontime","style":"diamond","leading_diamond":" \ue0b6","trailing_diamond":"\ue0b4","foreground":"#1E1E2E","background":"#F9E2AF","options":{"threshold":1500,"style":"roundrock"},"template":"\uf252 {{ .FormattedMs }}"},{"type":"text","style":"diamond","leading_diamond":" \ue0b6","trailing_diamond":"\ue0b4","foreground":"#1E1E2E","background":"#CBA6F7","template":"{{ if .Env.POSH_CPU }}\uf4bc {{ .Env.POSH_CPU }}%{{ end }}"}]},{"type":"prompt","alignment":"right","segments":[{"type":"text","style":"plain","foreground":"#94E2D5","template":"{{ if .Env.WT_UPTIME }}\uf017 {{ .Env.WT_UPTIME }}{{ end }}"}]},{"type":"prompt","alignment":"left","newline":true,"segments":[{"type":"text","style":"plain","foreground":"#F5C2E7","foreground_templates":["{{ if gt .Code 0 }}#F38BA8{{ end }}"],"template":"\u276f"}]}]}
+{
+  "$schema": "https://githubusercontent.com",
+  "version": 4,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "segments": [
+        {
+          "type": "os",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b0",
+          "foreground": "#1E1E2E",
+          "background": "#89B4FA",
+          "options": {
+            "windows": "\ue62a"
+          },
+          "template": "{{ .Icon }}"
+        },
+        {
+          "type": "session",
+          "style": "powerline",
+          "powerline_symbol": "\ue0b0",
+          "foreground": "#1E1E2E",
+          "background": "#F5C2E7",
+          "background_templates": [
+            "{{ if .Root }}#F38BA8{{ end }}"
+          ],
+          "template": "\uf007 {{ .UserName }}"
+        },
+        {
+          "type": "path",
+          "style": "diamond",
+          "leading_diamond": "",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#1E1E2E",
+          "background": "#A6E3A1",
+          "options": {
+            "style": "folder"
+          },
+          "template": "\uf07c {{ .Path }}"
+        },
+        {
+          "type": "executiontime",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#1E1E2E",
+          "background": "#F9E2AF",
+          "options": {
+            "threshold": 1500,
+            "style": "roundrock"
+          },
+          "template": "\uf252 {{ .FormattedMs }}"
+        },
+        {
+          "type": "text",
+          "style": "diamond",
+          "leading_diamond": "\ue0b6",
+          "trailing_diamond": "\ue0b4",
+          "foreground": "#1E1E2E",
+          "background": "#CBA6F7",
+          "template": "{{ if .Env.POSH_CPU }}\uf4bc {{ .Env.POSH_CPU }}%{{ end }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#94E2D5",
+          "template": "{{ if .Env.WT_UPTIME }}\uf017 {{ .Env.WT_UPTIME }}{{ end }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#F5C2E7",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#F38BA8{{ end }}"
+          ],
+          "template": "\u276f"
+        }
+      ]
+    }
+  ]
+}
