@@ -1,0 +1,118 @@
+{
+    "$schema":  "https://githubusercontent.com",
+    "logo":  {
+                 "type":  "file",
+                 "source":  "C:/Users/Your Username/.config/fastfetch/ascii.txt",
+                 "color":  {
+                               "1":  "#CDD6F4",
+                               "2":  "#F2CDCD",
+                               "3":  "#F5C2E7",
+                               "4":  "#F5E0DC",
+                               "5":  "#F9E2AF",
+                               "6":  "#A6E3A1",
+                               "7":  "#94E2D5",
+                               "8":  "#89DCEB",
+                               "9":  "#74C7EC"
+                           },
+                 "padding":  {
+                                 "top":  1,
+                                 "right":  3
+                             }
+             },
+    "display":  {
+                    "separator":  " "
+                },
+    "modules":  [
+                    {
+                        "type":  "custom",
+                        "format":  "\u001b[90m┌───────────────────────── Hardware ─────────────────────────┐"
+                    },
+                    {
+                        "type":  "host",
+                        "key":  "\u001b[90m│ \u001b[32m󰌢 PC",
+                        "format":  "{1} ({2})\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "cpu",
+                        "key":  "\u001b[90m│ \u001b[32m󰻠",
+                        "format":  "{1} ({3}) @ {7}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "gpu",
+                        "key":  "\u001b[90m│ \u001b[32m󰍹",
+                        "format":  "{2} ({6}) [{7}]\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "memory",
+                        "key":  "\u001b[90m│ \u001b[32m󰑭",
+                        "format":  "{1} / {2} ({3})\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "disk",
+                        "key":  "\u001b[90m│ \u001b[32m󰋊",
+                        "format":  "{1} / {2} ({3}) - {9}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "custom",
+                        "format":  "\u001b[90m├───────────────────────── Software ─────────────────────────┤"
+                    },
+                    {
+                        "type":  "os",
+                        "key":  "\u001b[90m│ \u001b[33m󰄛 OS",
+                        "format":  "{3} ({12}) {10}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "kernel",
+                        "key":  "\u001b[90m│ \u001b[33m",
+                        "format":  "{1} {2}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "packages",
+                        "key":  "\u001b[90m│ \u001b[33m󰏗",
+                        "format":  "{1}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "shell",
+                        "key":  "\u001b[90m│ \u001b[33m󰞷",
+                        "format":  "{6} {4}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "de",
+                        "key":  "\u001b[90m│ \u001b[34m󰧨 DE",
+                        "format":  "{1} {2}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "wm",
+                        "key":  "\u001b[90m│ \u001b[34m󱂬",
+                        "format":  "{1} {2}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "terminal",
+                        "key":  "\u001b[90m│ \u001b[34m󰆍",
+                        "format":  "{5} {6}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "custom",
+                        "format":  "\u001b[90m├─────────────────────────── Time ───────────────────────────┤"
+                    },
+                    {
+                        "type":  "uptime",
+                        "key":  "\u001b[90m│ \u001b[35m󰅐",
+                        "format":  "{1} days, {2} hours, {3} mins\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "datetime",
+                        "key":  "\u001b[90m│ \u001b[35m󰃭",
+                        "format":  "{1}-{4}-{11} {14}:{18}:{20}\u001b[101G\u001b[90m│"
+                    },
+                    {
+                        "type":  "custom",
+                        "format":  "\u001b[90m└────────────────────────────────────────────────────────────┘"
+                    },
+                    {
+                        "type":  "colors",
+                        "paddingLeft":  22,
+                        "symbol":  "circle"
+                    }
+                ]
+}
