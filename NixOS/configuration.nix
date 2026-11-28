@@ -2,7 +2,6 @@
 
 {
   imports = [
-    # Include the hardware scan generated on your Zenbook during install
     ./hardware-configuration.nix
   ];
 
@@ -12,11 +11,11 @@
   boot.loader.limine = {
     enable = true;
     efiSupport = true;
-    maxGenerations = 10; # Keep last 10 NixOS generations in boot menu for rollbacks
+    maxGenerations = 10;
 
     extraConfig = ''
       timeout: 5
-      interface_branding:   NixOS  |    CachyOS  |    Windows
+      interface_branding: NixOS | CachyOS | Windows
       interface_branding_colour: 4
 
       # Catppuccin Mocha Palette
@@ -28,7 +27,7 @@
       term_palette_bright: 585b70;f38ba8;a6e3a1;f9e2af;89b4fa;cba6f7;94e2d5;a6adc8
     '';
 
-    # Uncomment and add your EFI partition UUIDs after installing CachyOS & Windows:
+    # Uncomment and replace <EFI-UUID> (from `blkid`) after installing CachyOS & Windows:
     # extraEntries = ''
     #   /CachyOS
     #     protocol: efi
@@ -40,8 +39,6 @@
   };
 
   boot.loader.efi.canTouchEfiVariables = true;
-
-  # Latest Linux kernel (best hardware support for modern ASUS Zenbooks)
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # ============================================================================
@@ -66,8 +63,10 @@
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
 
-  # PipeWire Audio (also required for OBS Studio Wayland screen recording)
   security.rtkit.enable = true;
+  security.polkit.enable = true;
+  services.gnome.gnome-keyring.enable = true;
+
   services.pipewire = {
     enable = true;
     alsa.enable = true;
@@ -76,8 +75,13 @@
   };
 
   # ============================================================================
-  # 4. Wayland Compositor: Hyprland + Portals
+  # 4. Wayland Compositor: Hyprland, Display Manager & Portals
   # ============================================================================
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
@@ -125,7 +129,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # ============================================================================
-  # 7. System Packages (Your Exact Stack)
+  # 7. System Packages
   # ============================================================================
   environment.systemPackages = with pkgs; [
     # Terminal, Shell & CLI Tools
@@ -140,14 +144,16 @@
     unzip
     ripgrep
     fd
+    appimage-run
 
     # Browser & Recording
-    helium-browser
+    firefox
     obs-studio
 
     # Hyprland & Quickshell Ecosystem
     quickshell
     hyprpaper
+    hyprpolkitagent
     dunst
     wl-clipboard
     grim
@@ -156,18 +162,17 @@
     playerctl
     networkmanagerapplet
 
-    # Catppuccin Mocha GTK / Cursors / Icons
-    catppuccin-gtk
+    # Catppuccin Mocha Cursors & Icons
     catppuccin-cursors.mochaBlue
     papirus-icon-theme
   ];
 
-  # Wayland environment variables for crisp 1.5x Zenbook scaling
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
     QT_QPA_PLATFORM = "wayland";
   };
 
+  # Match this to the NixOS release ISO version you install from
   system.stateVersion = "25.05";
 }
