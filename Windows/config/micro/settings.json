@@ -1,0 +1,10 @@
+{
+    "colorscheme":  "catppuccin-custom",
+    "hlsearch":  true,
+    "paste":  true,
+    "softwrap":  true,
+    "tabstospaces":  true,
+    "truecolor":  "on",
+    "statusformatl":  "$(statusbadges.modeBadge)$(statusbadges.gitBranch) $(filename) $(modified)($(line),$(col))",
+    "statusformatr":  "$(opt:filetype) | $(opt:encoding) | $(opt:fileformat)"
+}
