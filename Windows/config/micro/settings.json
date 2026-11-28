@@ -1,0 +1,16 @@
+{
+    "paste": true,
+    "truecolor": "on",
+    "colorscheme": "catppuccin-custom",
+    "statusformatl": "$(init.modeBadge)$(init.gitBranch)  $(filename) $(modified)",
+    "statusformatr": "$(opt:filetype)  󰍛 $(opt:encoding)  Ln $(line), Col $(col) ",
+    "infobar": true,
+    "keymenu": false,
+    "scrollbar": false,
+    "cursorline": true,
+    "matchbrace": true,
+    "hlsearch": true,
+    "softwrap": true,
+    "tabsize": 4,
+    "tabstospaces": true
+}
