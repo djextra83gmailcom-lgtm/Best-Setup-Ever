@@ -108,19 +108,20 @@ function Copy-RepoDir([string[]]$RelCandidates, [string]$Dest, [string]$Label, [
 Write-Host "Best-Setup-Ever Windows Installer (SleepyCatHey WT + WM Edition)"
 if ($DryRun) { Write-Host "Dry-run mode active - no changes will be made." }
 
-if (Ask-YesNo "Install Git (auto via winget)?" $true) {
-  Install-WingetPkg "Git.Git" "Git"
-}
-if (Ask-YesNo "Install Nerd Fonts (JetBrainsMono NF via winget)?" $true) {
-  Install-WingetPkg "DEVCOM.JetBrainsMonoNerdFont" "JetBrainsMono Nerd Font"
-}
-if (Ask-YesNo "Install Windows Terminal (via winget)?" $true) {
+# Auto-installed essentials (no prompts)
+Install-WingetPkg "Git.Git" "Git"
+Install-WingetPkg "DEVCOM.JetBrainsMonoNerdFont" "JetBrainsMono Nerd Font"
+
+# Optional Windows Terminal app install (asked)
+if (Ask-YesNo "Install Windows Terminal app (via winget)?" $true) {
   Install-WingetPkg "Microsoft.WindowsTerminal" "Windows Terminal"
 }
 
+# WMs (y / n / all)
 Copy-RepoDir @("Windows\glazewm", "windows\glazewm", "Windows\GlazeWM") (Join-Path $env:USERPROFILE ".glzr\glazewm") "GlazeWM" $true
 Copy-RepoDir @("Windows\yasb", "windows\yasb", "Windows\YASB")             (Join-Path $env:USERPROFILE ".config\yasb")     "YASB"    $true
 
+# Windows Terminal settings.json (asked)
 $wtCandidates = @(
   (Join-Path $Root "Windows\wt\settings.json"),
   (Join-Path $Root "Windows\windows-terminal\settings.json"),
@@ -137,6 +138,7 @@ if ($wtSrc -and (Ask-YesNo "Install Windows Terminal settings.json?" $true)) {
   Write-Host "Installed Windows Terminal settings.json"
 }
 
+# cava, PowerShell configs + fastfetch, optional Oh My Posh, other (all asked)
 Copy-RepoDir @("Windows\cava", "windows\cava") (Join-Path $env:USERPROFILE ".config\cava") "cava" $false
 
 $psProfileDest = Split-Path -Parent $PROFILE
