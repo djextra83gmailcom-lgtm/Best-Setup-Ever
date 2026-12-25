@@ -10,6 +10,7 @@
 | File Transfers | [LocalSend](https://localsend.org) |
 | Audio Visualizer | [Cava](https://github.com/karlstav/cava) |
 | Screen Recording | [OBS Studio](https://github.com/obsproject/obs-studio) |
+| System fetch | [fastfetch](https://github.com/fastfetch-cli/fastfetch)
 ## 📑 Windows stuff
 
 | 📚 Name | ✨ Source |
@@ -18,8 +19,14 @@
 | Window Manager      | [GlazeWM](https://github.com/glzr-io/glazewm) |
 | App Launcher        | [Flow Launcher](https://github.com/Flow-Launcher/Flow.Launcher) |
 | Taskbar             | [Windhawk](https://github.com/ramensoftware/windhawk) |
-| Terminal            | [Windows Terminal](https://github.com/microsoft/terminal) |
-| System Fetch        | [Fastfetch](https://github.com/fastfetch-cli/fastfetch) |   
+| Terminal            | [Windows Terminal](https://github.com/microsoft/terminal) |   
 | Shell Prompt        | [Oh My Posh](https://github.com/jandedobbeleer/oh-my-posh) |
 | Audio Visualizer    | [Cava](https://github.com/karlstav/cava) |
 | File Explorer Mod   | [ExplorerBlurMica](https://github.com/Maplespe/ExplorerBlurMica) |
+
+## Linux stuff
+| Distro | [NixOS](nixos.org)
+| Window manager | [Umbriel-WM](noctalia.dev)
+| Bars | [QuickShell](quickshell.org)
+| Terminal | [Ghostty](ghostty.org)
+| Shell | [Fish](https://fishshell.com/)
